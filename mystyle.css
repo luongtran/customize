@@ -1,71 +1,71 @@
-/* 1. LAYOUT: Airy and Modern */
-#wrapper {
-    padding: 60px 20px !important;
-    background: #ffffff !important;
+<style>
+/* 1. HIDE ORDER SUMMARY & CLEANUP */
+#orderSummaryContainer, 
+.orderSummarySubTotals, 
+#orderSummaryPromoEntry { 
+    display: none !important; 
 }
 
-#content-wrapper {
-    max-width: 1100px !important;
-    margin: 0 auto !important;
+/* 2. ONE-LINE TOTAL (50px Height) */
+.orderSummaryTotal {
     display: flex !important;
-    gap: 60px !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    height: 50px !important;
+    border-top: 1px solid #eeeeee !important;
+    margin: 20px 0 !important;
+    padding: 0 5px !important;
 }
 
-/* Right Sidebar (Order Summary) - Matches the gray split in the image */
-#wrapper #rightbar {
-    padding-left: 40px !important;
-    border-left: 1px solid #e6e6e8 !important; /* Vertical divider from image */
-    background: #fafafa !important;
+.orderSummaryTotal .orderSummaryPrice, 
+.orderSummaryTotal .orderSummaryPrice p {
+    font-size: 18px !important;
+    margin: 0 !important;
+    line-height: 50px !important;
 }
 
-/* 2. FORMS: High Contrast & Clean */
+/* 3. MODERN 2026 INPUT DESIGN */
 .input-field input, .select-field select {
-    height: 52px !important; /* Taller for a premium feel */
-    border: 1px solid #d9d9d9 !important;
-    border-radius: 5px !important;
+    height: 52px !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 10px !important;
+    background: #f8fafc !important; /* Soft modern tint */
     font-size: 16px !important;
-    padding: 0 15px !important;
+    padding: 0 16px !important;
+    box-shadow: none !important;
+    transition: all 0.2s ease !important;
 }
 
-/* Remove the overlapping labels from original appearance.txt [cite: 63-65] */
+.input-field input:focus {
+    border-color: #3b42f9 !important;
+    background: #ffffff !important;
+    box-shadow: 0 0 0 4px rgba(59, 66, 249, 0.1) !important;
+}
+
+/* Move labels above inputs clearly */
 .input-field label, .select-field label {
     position: static !important;
     transform: none !important;
     display: block !important;
     margin-bottom: 8px !important;
-    font-weight: 500 !important;
-    color: #333 !important;
+    font-weight: 600 !important;
+    color: #1a202c !important;
+    font-size: 14px !important;
     background: transparent !important;
 }
 
-/* 3. PRODUCT LIST: Matches the image "Shopping List" cards */
-.productItem {
-    border-bottom: none !important;
-    margin-bottom: 20px !important;
+/* 4. PAYMENT BUTTONS REORDERING */
+.payPalFormOption {
+    margin-top: 24px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
 }
 
-.productImage {
-    border-radius: 8px !important;
-    border: 1px solid #e6e6e8 !important;
-    padding: 4px;
-    background: #fff;
-}
-
-/* 4. TOTALS: Bold and Clear */
-.orderSummaryTotal .orderSummaryPrice, 
-.orderSummaryTotal .orderSummaryPrice p {
-    font-size: 24px !important; /* Matching the large bold total in image */
-    font-weight: 700 !important;
-    color: #000000 !important;
-}
-
-/* 5. MOBILE: Clean Vertical Flow */
+/* 5. MOBILE SIMPLICITY */
 @media only screen and (max-width: 840px) {
-    #content-wrapper { flex-direction: column-reverse !important; }
-    #wrapper #rightbar { 
-        border-left: none !important; 
-        padding-left: 0 !important; 
-        background: transparent !important;
-    }
-    .form-row { flex-direction: column !important; }
+    #wrapper { padding: 20px 15px !important; }
+    #content-wrapper { flex-direction: column !important; }
+    .form-row { flex-direction: column !important; gap: 0 !important; }
 }
+</style>
